@@ -43,7 +43,7 @@ Possible attack on Android:
 2. - Have your App on the victims phone
    - Use your App to read the DeviceID
    - Hash the DeviceID 
-   - You now have both credentials
+3. - You now have both credentials
 
 This attack is not possible on iOS, since the DeviceID is dependent on the App-Vendor.
 
