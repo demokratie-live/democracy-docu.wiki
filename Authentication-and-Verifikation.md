@@ -48,4 +48,23 @@ This attack is not possible on iOS, since the DeviceID is dependent on the App-V
 
 Possible solution would be to salt the DeviceHash.
 
+### Keep & refresh Session
+Keep the two JWT-Tokens in the request header to stay logged in:
+- x-token
+- x-refresh-token
+
+Note: You are allowed to leave out the ```x-refresh-token``` if you are sure the ```x-token``` does not expire while requesting.
+
+If the ```x-token``` is expired and the ```x-refresh-token``` is still valid the server will send you new tokes with your 
+next request.
+
+If both tokens are expired you need to use the login process again.
+
+Note: Check for the presence of the token headers client side and save those if present for your next request.
+
+#### Attack Vector
+If the attack can obtain a valid ```x-token``` he can authenticate as the victim against the server.
+
+If the attacker is able to obtain both ```x-token``` and ```x-refresh-token``` he will be able to stay logged in as the victim indefinitely.
+
 ## SMS Verification
