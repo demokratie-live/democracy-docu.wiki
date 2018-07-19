@@ -95,7 +95,7 @@ If not logged in those queries will throw a "Permission denied" Error.
 ## SMS Verification
 
 ### Request Code
-To request a code you mutate the graphql endpoint on ```requestCode``` with the following parameters:
+To request a verification code you mutate the graphql endpoint on ```requestCode``` with the following parameters:
 - newPhone (Cleartext Phone Number)
 - oldPhoneHash (optional) (Hash of your previously verified Phone Number)
 
