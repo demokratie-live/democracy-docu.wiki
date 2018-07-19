@@ -15,6 +15,7 @@
 - [[Userstories|Userstories]]
   - 
 - Anderes
+  - [[Userstory Template|Userstory Template]]
   - [[Fragebogen Template|Fragebogen-Template]]
   - [[Entwickler Hangout 01|Entwickler Hangout 01]]
   - [[Entwickler Hangout 02|Entwickler Hangout 02]]
