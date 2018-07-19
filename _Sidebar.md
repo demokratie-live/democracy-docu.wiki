@@ -3,7 +3,7 @@
 - [[Wahl-⦻-Meter|Wahl-⦻-Meter]]
 - [[Anforderungen Wahlverfahren|Anforderungen-Wahlverfahren]]
 - [[Democracy Font|Democracy Font]]
-- [[Authentifizierung & Verifikation]]
+- [[Authentifizierung & Verifikation|Authentifizierung & Verifikation]]
 - Fragebögen
   - [[Fragebogen 01|Fragebogen-01]]
   - [[Fragebogen 02|Fragebogen-02]]
