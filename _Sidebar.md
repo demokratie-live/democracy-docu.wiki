@@ -2,7 +2,7 @@
 - [[Stimmanonymität|Stimmanonymität]]
 - [[Wahl-⦻-Meter|Wahl-⦻-Meter]]
 - [[Anforderungen Wahlverfahren|Anforderungen-Wahlverfahren]]
-- [[Roadmap||Roadmap]]
+- [[Roadmap|Roadmap]]
 - Fragebögen
   - [[Fragebogen 01|Fragebogen-01]]
   - [[Fragebogen 02|Fragebogen-02]]
@@ -14,6 +14,6 @@
   - [[Fragebogen 08|Fragebogen-08]]
 - Anderes
   - [[Fragebogen Template|Fragebogen-Template]]
-  - [[Entwickler Hangout 01||Entwickler Hangout 01]]
-  - [[Entwickler Hangout 02||Entwickler Hangout 02]]
-  - [[Zurück zum Vertrauen: Was lernen wir für unsere Demokratie?||Zurück-zum-Vertrauen:-Was-lernen-wir-für-unsere-Demokratie%3F]]
+  - [[Entwickler Hangout 01|Entwickler Hangout 01]]
+  - [[Entwickler Hangout 02|Entwickler Hangout 02]]
+  - [[Zurück zum Vertrauen: Was lernen wir für unsere Demokratie?|Zurück-zum-Vertrauen:-Was-lernen-wir-für-unsere-Demokratie%3F]]
