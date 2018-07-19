@@ -99,7 +99,7 @@ To request a verification code you mutate the graphql endpoint on ```requestCode
 - newPhone (Cleartext Phone Number)
 - oldPhoneHash (optional) (Hash of your previously verified Phone Number)
 
-Note: You need to be logged in to use ```requestCode```
+Note: You need to be logged in to use ```requestCode```<br>
 Note: the ```oldPhoneHash``` should be passed if the user wants to change a previously verified Phone Number to a new one.
 
 The Result of the query is either:
