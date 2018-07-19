@@ -2,7 +2,7 @@
 - [[Stimmanonymität|Stimmanonymität]]
 - [[Wahl-⦻-Meter|Wahl-⦻-Meter]]
 - [[Anforderungen Wahlverfahren|Anforderungen-Wahlverfahren]]
-- [[Democracy Font|DemocracyFont]]
+- [[Democracy Font|Democracy Font]]
 - Fragebögen
   - [[Fragebogen 01|Fragebogen-01]]
   - [[Fragebogen 02|Fragebogen-02]]
