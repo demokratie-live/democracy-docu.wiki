@@ -68,6 +68,6 @@ If the attack can obtain a valid ```x-token``` he can authenticate as the victim
 
 If the attacker is able to obtain both ```x-token``` and ```x-refresh-token``` he will be able to stay logged in as the victim indefinitely.
 
-Possible solution would be to limit the amount of refreshs without reauthentication.
+Possible solution would be to limit the amount of refreshs without reauthentication - e.g on refreshing do not send another ```x-refresh-token```.
 
 ## SMS Verification
