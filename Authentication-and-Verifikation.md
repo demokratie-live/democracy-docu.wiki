@@ -38,11 +38,12 @@ In this mode the Server will also set cookies for the tokens
 If you know the DeviceID and the phone number of an user you can access the server as this user.
 
 Possible attack on Android:
-- Know the phone number of the victim
-- Have your App on the victims phone
-- Use your App to read the DeviceID
-- Hash the DeviceID 
-- You now have both credentials
+1. - Know the phone number of the victim
+   - Hash the phone number
+2. - Have your App on the victims phone
+   - Use your App to read the DeviceID
+   - Hash the DeviceID 
+   - You now have both credentials
 
 This attack is not possible on iOS, since the DeviceID is dependent on the App-Vendor.
 
