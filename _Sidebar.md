@@ -40,7 +40,7 @@
   - [[Fragebogen Template|Fragebogen-Template]]
   - [[Entwickler Hangout 01|Entwickler Hangout 01]]
   - [[Entwickler Hangout 02|Entwickler Hangout 02]]
-  - [[Zurück zum Vertrauen: Was lernen wir für unsere Demokratie?|Zurück zum Vertrauen: Was lernen wir für unsere Demokratie]]
+  - [[Zurück zum Vertrauen - Was lernen wir für unsere Demokratie?|Zurück zum Vertrauen - Was lernen wir für unsere Demokratie]]
 - Veraltet
   - [[Roadmap|Roadmap]]
   - [[Bundestagsdaten|Bundestagsdaten]]
