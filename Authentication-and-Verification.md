@@ -123,18 +123,34 @@ The ```allowNewUser``` field specifies if enough time has passed to reuse the ph
 
 Once you called ```requestCode``` successfully the provided phone number will receive a 6-digit code via SMS.
 
+Note: On success this call returns new JWT-Tokens
+
 #### Reasons for failure
+
+- ```newPhoneHash equals oldPhoneHash``` (the has of ```newPhone``` and the ```oldPhoneHash``` cannot be the same)
+- ```Provided oldPhoneHash is invalid``` (```oldPhoneHash``` and unverified user OR no oldPhone OR ```oldPhoneHash``` not the same as oldPhone.phoneHash)
+- ```Valid Code still present``` (Another code is still present which is valid - default TTL 10m)
 
 #### Debug Mode & Tests
 
+For the following tests to work the server config needs to set ```DEBUG=true```.
+
+- [Request Code for deviceHash(THEDEVICEHASH) and newPhone(123)](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
+![](TODO)
+
 #### Attack Vectors
+
+The banking sector lately removed the SMS-Tan procedure from there repertoire. The reason for this change was communicated as a security risk since SMS can be intercepted. If this is true or the banks are trying to avoid carrier costs is unknown. If the SMS communication can be intercepted this poses a security risk to the SMS-Verification used by us aswell.
+
+A possible solution would be to transmit a second value via normal client server communication which then is hashed together with the code received via SMS.
 
 ### Request Verification
 To request a verification you mutate the graphql endpoint on ```requestVerification``` with the following parameters:
-- code (String representing the Code received via SMS)
+- code (String representing the Code received via SMS and requested via ```requestCode```)
 - newUser (optional) (true)
 
 Note: You need to be logged in to use ```requestCode```
+Note: ```newUser``` is the option to create a new user if the previous user did not login for a certain amount of time. This is for phone number ownership changes. If false or set when not possible to create a new User the flag is ignored.
 
 The Result of the query is either:
 ```
@@ -154,9 +170,19 @@ or
 
 #### Reasons for failure
 
+- ```Invalid Code or Code expired```
+- ```User phoneHash and oldPhoneHash inconsistent```
+
 #### Debug Mode & Tests
 
+For the following tests to work the server config needs to set ```DEBUG=true```.
+
+- [Request Verification for deviceHash(THEDEVICEHASH) and Code(81417)](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestVerification(code%3A%20%2281417%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
+![](TODO)
+
 #### Attack Vectors
+
+None known off yet
 
 ### Verification protected functionality
 This is a list of functionality you can only access if you have verified:
