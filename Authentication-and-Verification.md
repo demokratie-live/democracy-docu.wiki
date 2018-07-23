@@ -94,7 +94,7 @@ This is a list of functionality you can only access if you have logged in:
 - updateNotificationSettings [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BupdateNotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
 - toggleNotification [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BtoggleNotification(procedureId%3A%20%22230326%22)%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)]
 - notifiedProcedures (deprecated) [[Query](http://localhost:3000/graphiql?query=%7BnotifiedProcedures%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)]
-- finishSearch [[mutation](http://localhost:3000/graphiql?query=mutation%20%7BfinishSearch(term%3A%20%22test%22)%20%7B%0A%20%20term%0A%7D%7D)]
+- finishSearch [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BfinishSearch(term%3A%20%22test%22)%20%7B%0A%20%20term%0A%7D%7D)]
 - votes [[Query](http://localhost:3000/graphiql?query=%7Bvotes(procedure%3A%225b4342010f08aaf86d6f9714%22)%20%7B%0A%20%20voted%0A%7D%7D)]
 - me [[Query](http://localhost:3000/graphiql?query=%7Bme%20%7B_id%2C%20verified%7D%7D)]
 
