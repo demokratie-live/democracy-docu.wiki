@@ -17,6 +17,8 @@ Both values are transmitted via Header with the following fields:
 - x-device-hash
 - x-phone-hash
 
+![](https://github.com/demokratie-live/democracy-docu/blob/master/authentification_verification/header_response_tokens.png)
+
 Note: The device hash can be considered a persistent client password.<br>
 Note: The phone hash is allowed to be null if not available.<br>
 Note: You can also leave out authentication headers completely and still use some of the servers functionality
@@ -39,6 +41,8 @@ If you specify ```DEBUG=true``` in the server config the server will also read p
 In this mode the Server will also set cookies for the tokens
 - debugRefreshToken
 - debugToken
+
+![](https://github.com/demokratie-live/democracy-docu/blob/master/authentification_verification/header_request_cookies.png)
 
 #### Attack Vector
 If you know the DeviceID and the phone number of an user you can access the server as this user.
