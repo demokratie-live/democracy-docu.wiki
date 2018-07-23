@@ -143,7 +143,7 @@ Note: On success this call returns new JWT-Tokens
 
 For the following tests to work the server config needs to set ```DEBUG=true```.
 
-- [[Test ```request Code```:  ```deviceHash: THEDEVICEHASH```, ```newPhone: 123```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20succeeded%0A%7D%7D)]
+- [[Test ```request Code```:  ```deviceHash: THEDEVICEHASH```, ```newPhone: 123```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D)]
 
 #### Attack Vectors
 
@@ -188,7 +188,7 @@ or
 
 For the following tests to work the server config needs to set ```DEBUG=true```.
 
-- [[Test ```requestVerification```: ```deviceHash: THEDEVICEHASH```, ```code: 81417```, ```newPhoneHash: sha256(123)```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestVerification(code%3A%20%2281417%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
+- [[Test ```requestVerification```: ```deviceHash: THEDEVICEHASH```, ```code: ...```, ```newPhoneHash: sha256(123)```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestVerification(code%3A%20%22...%22%2C%20newPhoneHash%3A%20%22a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3%22)%20%7B%0A%20%20reason%0A%20%20succeeded%0A%7D%7D)]
 
 #### Attack Vectors
 
