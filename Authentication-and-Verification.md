@@ -211,6 +211,6 @@ The following defines extended Tests for the JWT-Authentication and SMS-Verififc
 
 ### TestCase: Login
 
-| # | Query/Mutation       | Data/Header | Expected Result | Note | Run     |
-|---|----------------------|-------------|-----------------|------|---------|
-| 1 | notificationSettings | deviceHash  | success (data)  | -    | [Run]() |
+| # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
+|---|----------------------|----------------------------|-----------------|------|---------|
+| 1 | notificationSettings | deviceHash: THEDEVICEHASH  | success (data)  | -    | [Run]() |
