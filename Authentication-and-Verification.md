@@ -143,8 +143,7 @@ Note: On success this call returns new JWT-Tokens
 
 For the following tests to work the server config needs to set ```DEBUG=true```.
 
-- [Request Code for deviceHash(THEDEVICEHASH) and newPhone(123)](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
-![](TODO)
+- [[Test ```request Code```:  ```deviceHash: THEDEVICEHASH```, ```newPhone: 123```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20succeeded%0A%7D%7D)]
 
 #### Attack Vectors
 
@@ -189,8 +188,7 @@ or
 
 For the following tests to work the server config needs to set ```DEBUG=true```.
 
-- [Request Verification for deviceHash(THEDEVICEHASH) and Code(81417)](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestVerification(code%3A%20%2281417%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
-![](TODO)
+- [[Test ```requestVerification```: ```deviceHash: THEDEVICEHASH```, ```code: 81417```, ```newPhoneHash: sha256(123)```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestVerification(code%3A%20%2281417%22)%20%7B%0A%20%20succeeded%0A%7D%7D)
 
 #### Attack Vectors
 
@@ -202,3 +200,7 @@ This is a list of functionality you can only access if you have verified:
 - vote [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7Bvote(procedure%3A%20%22230326%22%2C%20selection%3AYES)%20%7B%0A%20%20voted%0A%7D%7D)]
 
 If not verified those queries will throw a "Permission denied" Error.
+
+## [Internal] Database
+
+## [Internal] Flow
