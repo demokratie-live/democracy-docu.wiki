@@ -249,9 +249,10 @@ This test requires to run the previous test beforehand to create required databa
 
 ### TestCase: RequestCode with new User
 
-This test requires a clean Database. Also set ```SMS_VERIFICATION_NEW_USER_DELAY=0``` to skip waiting for 6 Months.
+This test requires a clean Database. Also set ```SMS_VERIFICATION_NEW_USER_DELAY=0``` in the server config to skip waiting for 6 Months.
 
 | # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
+|---|----------------------|----------------------------|-----------------|------|---------|
 | 1 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```newPhone: 123``` | success (data)  | - | [Run]() |
 | 2 | ```requestVerification``` | ```deviceHash: THEDEVICEHASH```, ```code: valid```, ```newPhoneHash: sha256(123)``` | success (data)  | - | [Run]() |
 | 3 | ```vote``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: sha256(123)```, ```procedure: 5b4342010f08aaf86d6f972b```, ```selection: ABSTINATION```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=mutation%20%7Bvote(procedure%3A%20%225b4342010f08aaf86d6f972b%22%2C%20selection%3A%20ABSTINATION)%20%7B%0A%20%20voted%0A%7D%7D) |
