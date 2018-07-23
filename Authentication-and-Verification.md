@@ -239,5 +239,7 @@ This test requires to run the previous test beforehand to create required databa
 
 | # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
 |---|----------------------|----------------------------|-----------------|------|---------|
+| 1 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: sha256(123)```, ```newPhone: 456```, ```oldPhoneHash: sha256(123)  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=mutation%20%7BrequestCode(newPhone%3A%20%22456%22%2C%20oldPhoneHash%3A%20%22a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D) |
+| 2 | ```requestVerification``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: sha256(123)```, ```code: valid```, ```newPhoneHash: sha256(456)```  | success (data)  | Lookup the correct Code in the DB | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=mutation%20%7BrequestVerification(code%3A%20%22...%22%2C%20newPhoneHash%3A%22b3a8e0e1f9ab1bfe3a36f231f676f78bb30a519d2b21e6c530c0eee8ebb4a5d0%22)%20%7B%0A%20%20succeeded%0A%20%20reason%0A%7D%7D) |
 
 ### TestCase: RequestCode with new User
