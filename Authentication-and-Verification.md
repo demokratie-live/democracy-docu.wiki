@@ -17,8 +17,6 @@ Both values are transmitted via Header with the following fields:
 - x-device-hash
 - x-phone-hash
 
-![](https://github.com/demokratie-live/democracy-docu/blob/master/authentification_verification/header_response_tokens.png)
-
 Note: The device hash can be considered a persistent client password.<br>
 Note: The phone hash is allowed to be null if not available.<br>
 Note: You can also leave out authentication headers completely and still use some of the servers functionality
@@ -26,6 +24,8 @@ Note: You can also leave out authentication headers completely and still use som
 As response the Server will provide a JWT-Token and a JWT-Refresh-Token in the response header:
 - x-token
 - x-refresh-token
+
+![](https://github.com/demokratie-live/democracy-docu/blob/master/authentification_verification/header_response_tokens.png)
 
 You should provide these tokens for all following requests to the Server to stay loggedin.
 
