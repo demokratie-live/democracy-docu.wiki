@@ -195,7 +195,7 @@ For the following tests to work the server config needs to set ```DEBUG=true```.
 An attacker can generate random DeviceHashes and keep requesting verification for a random or his phone number.
 This will result in costs for the SMS Service.
 
-Possible Solution: Rate-Limit for one number, Rate-Limit for one device. This has only limited effect since the attacker can vary phone number and deviceHash.
+Possible Solution: Rate-Limit for one number, Rate-Limit for one device. This has only limited effect since the attacker can vary phone number and deviceHash. An IP based Rate-Limit can also be bypassed by proxy.
 
 ### Verification protected functionality
 This is a list of functionality you can only access if you have verified:
