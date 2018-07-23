@@ -204,3 +204,13 @@ If not verified those queries will throw a "Permission denied" Error.
 ## [Internal] Database
 
 ## [Internal] Flow
+
+## Extended Tests
+
+The following defines extended Tests for the JWT-Authentication and SMS-Verififcation.
+
+### TestCase: Login
+
+| # | Query/Mutation       | Data/Header | Expected Result | Note | Run     |
+|---|----------------------|-------------|-----------------|------|---------|
+| 1 | notificationSettings | deviceHash  | success (data)  | -    | [Run]() |
