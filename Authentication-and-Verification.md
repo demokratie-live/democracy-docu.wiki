@@ -6,7 +6,7 @@ All references in the document to a hash referrers to the sha256 hash function.
 
 ## Authentication using JWT
 
-The Client and Server communicate with a JWT-Token. This token is used regardless if you login or not. For login and token transmission the header of the corresponding requests are used. Therefore no explicit request for login is required. The whole process is purely passive.
+The Client and Server communicate with a JWT-Token. If you do not provide a valid token or credentials you are prohibited to use some functionality. For login and token transmission the header of the corresponding requests are used. Therefore no explicit request for login is required. The whole process is purely passive.
 
 ### Login
 The login requires two values:
@@ -19,16 +19,16 @@ Both values are transmitted via Header with the following fields:
 
 Note: The device hash can be considered a persistent client password.<br>
 Note: The phone hash is allowed to be null if not available.<br>
-Note: You can also leave out authentication headers completely and will recieve tokens for a No-User.
+Note: You can also leave out authentication headers completely and still use some of the servers functionality
 
 As response the Server will provide a JWT-Token and a JWT-Refresh-Token in the response header:
 - x-token
 - x-refresh-token
 
-You should provide these tokens for all following requests to the Server.
+You should provide these tokens for all following requests to the Server to stay loggedin.
 
-Note: It is wise to verify if the tokens are expired client side or the server will return new tokens associated with a No-User.<br>
-Note: If you provide both credentials an user is created as long as it does not yet exist.
+Note: It is wise to verify if the tokens are expired client side and login again if they did.<br>
+Note: If you provide credentials an user is created as long as it does not yet exist.
 
 
 #### Debug Mode & Tests
@@ -70,11 +70,11 @@ If both tokens are expired you need to use the login process again.
 Note: Check for the presence of the token headers client side and save those if present for your next request.
 
 #### Attack Vector
-If the attack can obtain a valid ```x-token``` he can authenticate as the victim against the server.
+If the attacker can obtain a valid ```x-token``` he can authenticate as the victim against the server.
 
-If the attacker is able to obtain both ```x-token``` and ```x-refresh-token``` he will be able to stay logged in as the victim indefinitely.
+If the attacker is able to obtain the ```x-refresh-token``` he will be able to stay logged in as the victim indefinitely.
 
-Possible solution would be to limit the amount of refreshs without reauthentication - e.g on refreshing do not send another ```x-refresh-token```.
+Possible solution would be to limit the amount of refreshs without reauthentication - e.g on refreshing do not send another ```x-refresh-token``` or to make sure the ```x-refresh-token``` is not sent by default (which it currently is)
 
 ### Login protected functionality
 This is a list of functionality you can only access if you have logged in:
@@ -100,7 +100,7 @@ To request a verification code you mutate the graphql endpoint on ```requestCode
 - oldPhoneHash (optional) (Hash of your previously verified Phone Number)
 
 Note: You need to be logged in to use ```requestCode```<br>
-Note: the ```oldPhoneHash``` should be passed if the user wants to change a previously verified Phone Number to a new one.
+Note: the ```oldPhoneHash``` should only be passed if the user wants to change a previously verified Phone Number to a new one.
 
 The Result of the query is either:
 ```
@@ -119,7 +119,7 @@ or
 }
 ```
 
-The ```allowNewUser``` field specifies if enough time has passed to reuse the phone number. This is represents the change of ownership of a phone number (in Germany ~6 months). If the field is true the user should be asked if he likes to keep the old Data or create a new account.
+The ```allowNewUser``` field specifies if enough time has passed to reuse the phone number. This represents the change of ownership of a phone number (in Germany ~6 months). If the field is true the user should be asked if he likes to keep the old Data or create a new account.
 
 Once you called ```requestCode``` successfully the provided phone number will receive a 6-digit code via SMS.
 
@@ -147,9 +147,11 @@ A possible solution would be to transmit a second value via normal client server
 ### Request Verification
 To request a verification you mutate the graphql endpoint on ```requestVerification``` with the following parameters:
 - code (String representing the Code received via SMS and requested via ```requestCode```)
+- newPhoneHash (String representing the hashed phone number)
 - newUser (optional) (true)
 
-Note: You need to be logged in to use ```requestCode```
+Note: You need to be logged in to use ```requestVerification```<br>
+Note: You need to ```requestVerification``` from the same device as you ```requestCode```<br>
 Note: ```newUser``` is the option to create a new user if the previous user did not login for a certain amount of time. This is for phone number ownership changes. If false or set when not possible to create a new User the flag is ignored.
 
 The Result of the query is either:
@@ -170,7 +172,9 @@ or
 
 #### Reasons for failure
 
+- ```Could not find newPhoneHash```
 - ```Invalid Code or Code expired```
+- ```Code requested from another Device```
 - ```User phoneHash and oldPhoneHash inconsistent```
 
 #### Debug Mode & Tests
