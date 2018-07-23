@@ -265,4 +265,4 @@ This test requires a clean Database. Also set ```SMS_VERIFICATION_NEW_USER_DELAY
 | 9 | ```vote``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(456)```, ```procedure: valid```, ```selection: ABSTINATION```  | success (data)  | -    | [Run]() |
 | 10 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(456)```, ```newPhone: 123```, ```oldPhoneHash: h(456)``` | success (data)  | Returns ```allowNewUser: true``` | [Run]() |
 | 11 | ```requestVerification``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(456)```, ```code: valid```, ```newPhoneHash: h(123)```, ```newUser: true``` | success (data)  | - | [Run]() |
-| 12 | ```vote``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(123)```, ```procedure: valid```, ```selection: ABSaTINATION```  | failure (TODO)  | -    | [Run]() |
+| 12 | ```vote``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(123)```, ```procedure: valid```, ```selection: ABSTINATION```  | failure (TODO)  | -    | [Run]() |
