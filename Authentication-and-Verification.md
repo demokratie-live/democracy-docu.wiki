@@ -235,4 +235,9 @@ Note: Whenever a code is required to verify you need to look it up in the Databa
 
 ### TestCase: RequestCode with phone number change
 
+This test requires to run the previous test beforehand to create required database values.
+
+| # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
+|---|----------------------|----------------------------|-----------------|------|---------|
+
 ### TestCase: RequestCode with new User
