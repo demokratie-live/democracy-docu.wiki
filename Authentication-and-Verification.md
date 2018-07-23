@@ -213,4 +213,4 @@ The following defines extended Tests for the JWT-Authentication and SMS-Verififc
 
 | # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
 |---|----------------------|----------------------------|-----------------|------|---------|
-| 1 | notificationSettings | deviceHash: THEDEVICEHASH  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+| 1 | ```notificationSettings``` | ```deviceHash: THEDEVICEHASH```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
