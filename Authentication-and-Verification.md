@@ -209,8 +209,26 @@ If not verified those queries will throw a "Permission denied" Error.
 
 The following defines extended Tests for the JWT-Authentication and SMS-Verififcation.
 
+Note: For these tests to work enable ```DEBUG=true``` in the server config.<br>
+Note: Whenever a code is required to verify you need to look it up in the Database
+
 ### TestCase: Login
 
 | # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
 |---|----------------------|----------------------------|-----------------|------|---------|
-| 1 | ```notificationSettings``` | ```deviceHash: THEDEVICEHASH```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+| 1 | ```notificationSettings``` | - | failure (Permission denied)  | -    | [Run](http://localhost:3000/graphiql?query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+| 2 | ```notificationSettings``` | ```deviceHash: THEDEVICEHASH```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+| 3 | ```notificationSettings``` | ```deviceHash: THEDEVICEHASH```, ```phoneHash: sha256(123)```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+
+### TestCase: RequestCode
+
+| # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
+|---|----------------------|----------------------------|-----------------|------|---------|
+| 1 | ```requestCode``` | ```newPhone: 123``` | failure (Permission denied)  | -    | [Run](http://localhost:3000/graphiql?query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D) |
+| 2 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```newPhoe: 123```, ```oldPhoneHash: sha256(123)``` | failure (```newPhoneHash equals oldPhoneHash```) | - | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22%2C%20oldPhoneHash%3A%20%22a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D) |
+| 3 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```newPhone: 123```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D) |
+| 3 | ```requestVerification``` | ```deviceHash: THEDEVICEHASH```, ```newPhoneHash: sha256(123)```, ```newUser: true```  | success (data)  | -    | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D) |
+
+### TestCase: RequestCode with phone number change
+
+### TestCase: RequestCode with new User
