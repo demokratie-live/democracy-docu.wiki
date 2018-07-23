@@ -35,8 +35,11 @@ Note: If you provide credentials an user is created as long as it does not yet e
 
 #### Debug Mode & Tests
 If you specify ```DEBUG=true``` in the server config the server will also read phone and device hash values from the get query of the call:
-- host?deviceHash=... [test with deviceHash(THEDEVICEHASH) and no phoneHash](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=%7Bprocedures(type%3A%20HOT)%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)
-- host?deviceHash=...&phoneHash=... [test with deviceHash(THEDEVICEHASH) and phoneHash(sha256(123))](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7Bprocedures(type%3A%20HOT)%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)
+- host?... [[Test ```notificationSettings```: no credentials](http://localhost:3000/graphiql?query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
+- host?deviceHash=... [[Test ```notificationSettings```: ```deviceHash: THEDEVICEHASH```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
+- host?deviceHash=...&phoneHash=... [[Test ```notificationSettings```: ```deviceHash: THEDEVICEHASH```, ```phoneHash: sha256(123)```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
+
+![](https://github.com/demokratie-live/democracy-docu/blob/master/authentification_verification/query_notificationsettings_permission_denied.png)
 
 In this mode the Server will also set cookies for the tokens
 - debugRefreshToken
@@ -71,7 +74,8 @@ next request.
 
 If both tokens are expired you need to use the login process again.
 
-Note: Check for the presence of the token headers client side and save those if present for your next request.
+Note: Check for the presence of the token headers client side and save those if present for your next request.<br>
+Note: The TTL for both tokens can be set in the Serer config via ```AUTH_JWT_TTL``` and ```AUTH_JWT_REFRESH_TTL```.
 
 #### Attack Vector
 If the attacker can obtain a valid ```x-token``` he can authenticate as the victim against the server.
@@ -82,19 +86,19 @@ Possible solution would be to limit the amount of refreshs without reauthenticat
 
 ### Login protected functionality
 This is a list of functionality you can only access if you have logged in:
-- activityIndex (query)
-- notificationSettings (query)
+- activityIndex [[Query](http://localhost:3000/graphiql?query=%7BactivityIndex(procedureId%3A%22230326%22)%20%7B%0A%20%20activityIndex%0A%20%20active%0A%7D%7D)]
+- notificationSettings [[Query](http://localhost:3000/graphiql?query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
 - requestCode (mutation)
 - requestVerification (mutation)
 - addToken (mutation)
 - updateNotificationSettings (mutation)
 - toggleNotification (mutation)
-- searchProcedures.notifiedProcedures (query) (deprecated)
+- notifiedProcedures (deprecated) [[Query](http://localhost:3000/graphiql?query=%7BnotifiedProcedures%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)]
 - finishSearch (mutation)
-- votes (query)
-- (me (query))
+- votes [[Query](http://localhost:3000/graphiql?query=%7Bvotes(procedure%3A%225b4342010f08aaf86d6f9714%22)%20%7B%0A%20%20voted%0A%7D%7D)]
+- (me [[Query](http://localhost:3000/graphiql?query=%7Bme%20%7B_id%2C%20verified%7D%7D)])
 
-If not logged in those queries will throw a "Permission denied" Error.
+If not logged in those queries will throw a "Permission denied" Error. The queries itself do not contain credentials
 
 ## SMS Verification
 
