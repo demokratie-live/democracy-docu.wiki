@@ -198,7 +198,7 @@ None known off yet
 
 ### Verification protected functionality
 This is a list of functionality you can only access if you have verified:
-- increaseActivity (mutation)
-- vote (mutation)
+- increaseActivity [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BincreaseActivity(procedureId%3A%20%22230326%22)%20%7B%0A%20%20activityIndex%0A%20%20active%0A%7D%7D)]
+- vote [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7Bvote(procedure%3A%20%22230326%22%2C%20selection%3AYES)%20%7B%0A%20%20voted%0A%7D%7D)]
 
 If not verified those queries will throw a "Permission denied" Error.
