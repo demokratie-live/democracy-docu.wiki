@@ -135,7 +135,7 @@ Note: On success this call returns new JWT-Tokens
 
 #### Reasons for failure
 
-- ```newPhoneHash equals oldPhoneHash``` (the has of ```newPhone``` and the ```oldPhoneHash``` cannot be the same)
+- ```newPhoneHash equals oldPhoneHash``` (The hash of ```newPhone``` and the ```oldPhoneHash``` cannot be the same)
 - ```Provided oldPhoneHash is invalid``` (```oldPhoneHash``` and unverified user OR no oldPhone OR ```oldPhoneHash``` not the same as oldPhone.phoneHash)
 - ```Valid Code still present``` (Another code is still present which is valid - default TTL 10m)
 
