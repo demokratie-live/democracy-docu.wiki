@@ -2,7 +2,7 @@ This article describes the authentication process of the DEMOCRACY App and the S
 
 The motivation for this article is to make it easy to explain the used processes, to provide tests to verify its working correctly and allows others to define attack vectors against the process.
 
-All references in the document to a hash or the use of h() referrers to the sha256 hash function.
+All references in the document to a hash or the use of ```h()``` referrers to the ```sha256``` hash function.
 
 ## Authentication using JWT
 
@@ -30,11 +30,11 @@ As response the Server will provide a JWT-Token and a JWT-Refresh-Token in the r
 You should provide these tokens for all following requests to the Server to stay loggedin.
 
 Note: It is wise to verify if the tokens are expired client side and login again if they did.<br>
-Note: If you provide credentials an user is created as long as it does not yet exist.
+Note: If you provide credentials an user is created as long as it does not exist yet.
 
 
 #### Debug Mode & Tests
-If you specify ```DEBUG=true``` in the server config the server will also read phone and device hash values from the get query of the call:
+If you specify ```DEBUG=true``` in the server config the server will also read phone and device hash values from the GET-query of the call:
 - host?... [[Test ```notificationSettings```: no credentials](http://localhost:3000/graphiql?query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
 - host?deviceHash=... [[Test ```notificationSettings```: ```deviceHash: THEDEVICEHASH```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
 - host?deviceHash=...&phoneHash=... [[Test ```notificationSettings```: ```deviceHash: THEDEVICEHASH```, ```phoneHash: h(123)```](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&phoneHash=a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3&query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
@@ -69,7 +69,7 @@ Keep the two JWT-Tokens in the request header to stay logged in:
 
 Note: You are allowed to leave out the ```x-refresh-token``` if you are sure the ```x-token``` does not expire while requesting.
 
-If the ```x-token``` is expired and the ```x-refresh-token``` is still valid the server will send you new tokes with your 
+If the ```x-token``` is expired and the ```x-refresh-token``` is still valid the server will send you new tokens with your 
 next request.
 
 If both tokens are expired you need to use the login process again.
@@ -88,8 +88,8 @@ Possible solution would be to limit the amount of refreshs without reauthenticat
 This is a list of functionality you can only access if you have logged in:
 - activityIndex [[Query](http://localhost:3000/graphiql?query=%7BactivityIndex(procedureId%3A%22230326%22)%20%7B%0A%20%20activityIndex%0A%20%20active%0A%7D%7D)]
 - notificationSettings [[Query](http://localhost:3000/graphiql?query=%7BnotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
-- requestCode [Mutation - see below]
-- requestVerification [Mutation - see below]
+- requestCode [Mutation - [see below](https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification/#request-code)]
+- requestVerification [Mutation - [see below](https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification/#request-verification)]
 - addToken [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BaddToken(token%3A%20%22myToken%22%2C%20os%3A%20%22myOS%22)%20%7B%0A%20%20succeeded%0A%7D%7D)]
 - updateNotificationSettings [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BupdateNotificationSettings%20%7B%0A%20%20enabled%0A%20%20newVote%0A%20%20newPreperation%0A%20%20disableUntil%0A%7D%7D)]
 - toggleNotification [[Mutation](http://localhost:3000/graphiql?query=mutation%20%7BtoggleNotification(procedureId%3A%20%22230326%22)%20%7B%0A%20%20type%0A%20%20period%0A%20%20currentStatus%0A%20%20abstract%0A%20%20voteDate%0A%20%20submissionDate%0A%20%20voted%0A%20%20votedGovernment%0A%20%20votedGoverment%0A%20%20completed%0A%20%20notify%0A%20%20listType%0A%7D%7D)]
@@ -98,7 +98,7 @@ This is a list of functionality you can only access if you have logged in:
 - votes [[Query](http://localhost:3000/graphiql?query=%7Bvotes(procedure%3A%225b4342010f08aaf86d6f9714%22)%20%7B%0A%20%20voted%0A%7D%7D)]
 - me [[Query](http://localhost:3000/graphiql?query=%7Bme%20%7B_id%2C%20verified%7D%7D)]
 
-If not logged in those queries will throw a "Permission denied" Error. The queries itself do not contain credentials
+If not logged in those queries will throw a "Permission denied" Error. The queries listed above do not contain credentials.
 
 ## SMS Verification
 
@@ -127,11 +127,11 @@ or
 }
 ```
 
-The ```allowNewUser``` field specifies if enough time has passed to reuse the phone number. This represents the change of ownership of a phone number (in Germany ~6 months). If the field is true the user should be asked if he likes to keep the old Data or create a new account.
+The ```allowNewUser``` field specifies if enough time has passed to reuse the phone number. This represents the change of ownership of a phone number (in Germany ~6 months) and is controlled by the server config ```SMS_VERIFICATION_NEW_USER_DELAY```. If the field is true the user should be asked if he likes to keep the old Data or create a new account.
+
+Note: For a user which does not exist in the database yet ```allowNewUser``` is ```false```. 
 
 Once you called ```requestCode``` successfully the provided phone number will receive a 6-digit code via SMS.
-
-Note: On success this call returns new JWT-Tokens
 
 #### Reasons for failure
 
@@ -147,7 +147,7 @@ For the following tests to work the server config needs to set ```DEBUG=true```.
 
 #### Attack Vectors
 
-The banking sector lately removed the SMS-Tan procedure from there repertoire. The reason for this change was communicated as a security risk since SMS can be intercepted. If this is true or the banks are trying to avoid carrier costs is unknown. If the SMS communication can be intercepted this poses a security risk to the SMS-Verification used by us aswell.
+The banking sector lately removed the SMS-Tan procedure from there repertoire. The reason for this change was communicated as a security risk since SMS can be intercepted. If this is true or the banks are trying to avoid carrier costs is unknown. If the SMS communication can be intercepted this may pose a security risk to the SMS-Verification used by us aswell.
 
 A possible solution would be to transmit a second value via normal client server communication which then is hashed together with the code received via SMS.
 
@@ -158,6 +158,7 @@ To request a verification you mutate the graphql endpoint on ```requestVerificat
 - newUser (optional) (true)
 
 Note: You need to be logged in to use ```requestVerification```<br>
+Note: On success this call returns new JWT-Tokens<br>
 Note: You need to ```requestVerification``` from the same device as you ```requestCode```<br>
 Note: ```newUser``` is the option to create a new user if the previous user did not login for a certain amount of time. This is for phone number ownership changes. If false or set when not possible to create a new User the flag is ignored.
 
