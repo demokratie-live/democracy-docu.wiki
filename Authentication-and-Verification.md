@@ -251,6 +251,8 @@ This test requires to run the previous test beforehand to create required databa
 
 This test requires a clean Database. Also set ```SMS_VERIFICATION_NEW_USER_DELAY=0``` in the server config to skip waiting for 6 Months.
 
+If ```SMS_VERIFICATION_NEW_USER_DELAY=0``` is set there should be 4 votes at the end of the test, otherwise there should be only 1 vote.
+
 | # | Query/Mutation       | Data/Header                | Expected Result | Note | Run     |
 |---|----------------------|----------------------------|-----------------|------|---------|
 | 1 | ```requestCode``` | ```deviceHash: THEDEVICEHASH```, ```newPhone: 123``` | success (data)  | - | [Run](http://localhost:3000/graphiql?deviceHash=THEDEVICEHASH&query=mutation%20%7BrequestCode(newPhone%3A%20%22123%22)%20%7B%0A%20%20reason%0A%20%20allowNewUser%0A%20%20succeeded%0A%7D%7D) |
