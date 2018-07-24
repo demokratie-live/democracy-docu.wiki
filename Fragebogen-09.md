@@ -54,13 +54,14 @@ Die Praxisfrage des letzten Fragebogens lautete: Wollen Sie bei der Verbreitung 
 
 Soweit unsere Analyse ;-). Sollten Sie einen Fragebogen verpasst haben, können Sie die Ergebnisse hier nachlesen. Eine nachträgliche Teilnahme können wir allerdings nicht mehr auswerten.
 
-Fragebogen #1: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-01<br>
-Fragebogen #2: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-02<br>
-Fragebogen #3: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-03<br>
-Fragebogen #4: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-04<br>
-Fragebogen #5: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-05<br>
-Fragebogen #6: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-06<br>
-Fragebogen #7: https://github.com/demokratie-live/democracy-development/wiki/Fragebogen-07<br>
+Fragebogen #1: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-01<br>
+Fragebogen #2: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-02<br>
+Fragebogen #3: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-03<br>
+Fragebogen #4: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-04<br>
+Fragebogen #5: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-05<br>
+Fragebogen #6: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-06<br>
+Fragebogen #7: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-07<br>
+Fragebogen #8: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen-08<br>
 
 
 # Rückschlüsse
