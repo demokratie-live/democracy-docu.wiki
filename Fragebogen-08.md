@@ -76,3 +76,23 @@ Fragebogen #7: https://github.com/demokratie-live/democracy-development/wiki/Fra
 # Rückschlüsse
 
 [Anonymisierte Ergebnisse des Fragebogens 08](https://democracyapp.typeform.com/report/D7yZs5/QadNcIItpPxxgGXW)
+
+## Doppelter Newsletter
+
+Wie wir Ihnen im Beschreibungstext der Frage bereits mitgeteilt haben, ist beim Versand unseres April-Newsletters technisch etwas schief gelaufen, sodass es zu Mehrfachversendungen gekommen ist. Zwar haben gemäß Beantwortung immerhin 80% nur ein Exemplar des Newsletters bekommen, bei den 20%, die es doppelt erwischt hat, möchten wir uns dennoch inständig entschuldigen – das wird nicht wieder vorkommen. 
+
+## Lesen des Newsletters
+
+264 der 567 Antwortenden geben an, unseren Newsletter gelesen zu haben – das sind fast 47% – das freut uns! Neben 26%, die zum Zeitpunkt ihrer Stimmabgabe noch keine Zeit hatten, den Newsletter zu lesen, geben 20% an, aufgrund ihrer späteren Eintragung als Tester noch gar keinen Newsletter erhalten zu haben. Nur 7 Personen haben den Newsletter nicht gelesen, weil Sie das doppelte Erhalten “abgeturnt” hat.
+
+## Zufriedenheit Browser-MVP
+
+Wahnsinnig gefreut haben wir uns darüber, dass in Summe 81,9% der Mitmachenden zufrieden bzw. sehr zufrieden damit sind, dass zum 01.10. (MVP Release) auch eine informierende Browser-Version von DEMOCRACY erscheinen wird. Dass die restlichen 17% angeben, dem neutral gegenüberzustehen, hat vermutlich damit zu tun, dass ihnen die App Version reicht. Nur eine Person ist eher unzufrieden mit dieser Entscheidung, vermutlich hätte sie sich auch das Abstimmen im Browser gewünscht. Wir bemühen uns auch dafür schnellstmöglich eine sichere Lösung zu finden, werden diese Option allerdings so lange nicht freigeben, insofern wir ihre Stimmanonymität (vgl.https://github.com/demokratie-live/democracy-docu/wiki/Stimmanonymität) nicht garantieren können – wir hoffen, Sie verstehen das.
+
+04 Berücksichtigung Ihres Feedbacks
+
+Mit einer neuen Abfrageform (Opinion Scale) haben wir im letzten Fragebogen ihre Valenz abgefragt, inwieweit sie das Gefühl haben, dass wir ihr Feedback angemessen berücksichtigen. Durchschnitt: 7,5! Das ist für uns natürlich ein fantastisches Ergebnis. Wirft man dann noch einen Blick auf die Verteilung der Stimmen (und das ist das Schöne bei der Methode Opinion Scale, dass man die Verteilungskurve quasi direkt ablesen kann), stellt man fest, dass die meisten (22%) uns tatsächlich eine 10 gegeben haben, gefolgt von 21,6% eine 8 und 20,7% eine 5. Dass überdies kaum signifikante Stimmen im “negativen” Bereich  (0-4) zu finden sind, freut uns natürlich. Wir werden uns bemühen, diesen hohen Standard der Feedbackkultur beizubehalten, sicher ist: an diesen Zahlen werden wir uns in der Zukunft messen müssen. An all diejenigen, die im negativen Bereich gestimmt haben: Bitte schreiben Sie doch eine E-Mail an prototyping@democracy-deutschland.de mit Ihrer Kritik und wir werden versuchen Ihre Meinung zu berücksichtigen.
+
+## Info vs. Campaigning
+
+Die Praxisfrage des letzten Fragebogens lautete: Wollen Sie bei der Verbreitung der Bundestagsvorgänge in den Sozialen Medien eher neutral informieren oder auch Campaigning betreiben? 68% der Antwortenden/möchten (andere) nur Informieren; 32% wünschen sich auch Campaigning. Wir haben uns insofern für eine “neutrale” Variante entschieden: Bis zum Zeitpunkt der offiziellen Bundestagsentscheidung wird es ein neutrales Bild (mit Bezug auf das Sachgebiet) und dem Vorgangstitel geben, nachdem die offizielle Bundestagsentscheidung gefallen ist, wird diese auf dem Teilbild mit dem Communityergebnis verglichen.
