@@ -5,4 +5,4 @@
 | [sms77.io](https://www.sms77.io) | Direct | 0,075 € | - | Yes | Nein | [Yes](https://www.sms77.io/de/unternehmen/datenschutz/) | Deutschland | ??? |
 | [Lox24](https://www.lox24.eu/) | S - XL | 0,059 - 0,07 € | - | Yes | Nein | [???](https://www.lox24.eu/datenschutzerklaerung/) | Deutschland | ??? |
 | [WebSMS](https://websms.de) | SMS Paket | 0,07 - 0,10 € | 15 € | Yes | Yes | Nein | Österreich | ??? |
-| [TextMagic](https://www.textmagic.com/) | PayAsYouGo | 0.088 € | Yes | Yes | Yes | United Kingdom | ??? |
+| [TextMagic](https://www.textmagic.com/) | PayAsYouGo | 0.088 € | - | Yes | Yes | Yes | United Kingdom | ??? |
