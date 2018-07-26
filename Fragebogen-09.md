@@ -66,4 +66,4 @@ Fragebogen #8: https://github.com/demokratie-live/democracy-docu/wiki/Fragebogen
 
 # Rückschlüsse
 
-[Anonymisierte Ergebnisse des Fragebogens 09](https://democracyapp.typeform.com/report/TNKlE2/CTacSKP9GkPzobwq
+[Anonymisierte Ergebnisse des Fragebogens 09](https://democracyapp.typeform.com/report/TNKlE2/CTacSKP9GkPzobwq)
