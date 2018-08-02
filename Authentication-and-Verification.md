@@ -108,13 +108,24 @@ To request a verification code you mutate the graphql endpoint on ```requestCode
 - oldPhoneHash (optional) (Hash of your previously verified Phone Number)
 
 Note: You need to be logged in to use ```requestCode```<br>
-Note: the ```oldPhoneHash``` should only be passed if the user wants to change a previously verified Phone Number to a new one.
+Note: the ```oldPhoneHash``` should only be passed if the user wants to change a previously verified Phone Number to a new one.<br>
+Note: Calling this mutation twice will generate another code and send it via SMS if enough time has passed. The default is ```SMS_VERIFICATION_CODE_RESEND_BASETIME=120s``` which is squared with every code request.
+Considering the default values of 120s for the second code request and 1d TTL for a verification attempt the following values are the result
+
+| # | Time till request |
+|---|-------------------|
+| 1 | 0s                |
+| 2 | 120s              |
+| 3 | 120s * 120s = 4h  |
+
+Decreasing the ```SMS_VERIFICATION_CODE_RESEND_BASETIME``` will result in more possible requests within one day. If you increase the code ```SMS_VERIFICATION_CODE_TTL``` will also increase the possible requests.
 
 The Result of the query is either:
 ```
 {
   succeeded: false,
   reason: 'Some reason'
+  resendTime: Int
 }
 ```
 
@@ -124,6 +135,7 @@ or
 {
   succeeded: true,
   allowNewUser: true/false
+  resendTime: Int
 }
 ```
 
@@ -135,9 +147,13 @@ Once you called ```requestCode``` successfully the provided phone number will re
 
 #### Reasons for failure
 
+- ```SMS Verification is disabled!``` (```SMS_VERIFICATION=false``` in server config)
+- ```newPhone is invalid - does not have the required length of min. 14 digits or does not start with countrycode 0049```
 - ```newPhoneHash equals oldPhoneHash``` (The hash of ```newPhone``` and the ```oldPhoneHash``` cannot be the same)
 - ```Provided oldPhoneHash is invalid``` (```oldPhoneHash``` and unverified user OR no oldPhone OR ```oldPhoneHash``` not the same as oldPhone.phoneHash)
-- ```Valid Code still present``` (Another code is still present which is valid - default TTL 10m)
+- ```You have to wait till you can request another Code``` (Wait for enough time to pass to request another Code for the Phone)
+- ```Your number seems incorrect, please correct it!``` (The SMS Provider could not send the previous Code to the given Phone)
+- ```Could not send SMS to given newPhone``` (SMS Provider sending process was not successful)
 
 #### Debug Mode & Tests
 
