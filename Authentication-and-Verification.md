@@ -197,6 +197,7 @@ or
 #### Reasons for failure
 
 - ```SMS Verification is disabled!```
+- ```You are already verified!```
 - ```Could not find verification request```
 - ```Invalid Code or Code expired```
 - ```Code requested from another Device```
