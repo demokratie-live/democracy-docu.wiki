@@ -1,4 +1,4 @@
-![](logo.android.png)
+![](logo.android)
 
 DEMOCRACY Deutschland e.V.<br>
 IBAN: DE33 5003 1000 1049 7560 00<br>
