@@ -223,9 +223,11 @@ This is a list of functionality you can only access if you have verified:
 
 If not verified those queries will throw a "Permission denied" Error.
 
-## [Internal] Database
+## Database
 
-## [Internal] Flow
+![](https://github.com/demokratie-live/democracy-assets/blob/master/diagram/sms_verification_db.png)
+
+## Flow
 
 ## Extended Tests
 
