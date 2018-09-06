@@ -5,7 +5,7 @@
 
 ### Anforderungen, die die geheime, freie Wahl betreffen:
 
-   - *Wahlgeheimnis*: Während und nach der Wahl darf keine Information bekannt werden, die
+   - ***Wahlgeheimnis***: Während und nach der Wahl darf keine Information bekannt werden, die
    darauf schließen lässt, was ein Wähler gewählt hat.
 
    - *Quittungsfreiheit/Belegfreiheit*: Selbst, wenn der Wähler es wollte, könnte er einem Dritten nicht beweisen , was er gewählt hat.
