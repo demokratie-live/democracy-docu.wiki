@@ -1,4 +1,4 @@
-![](https://github.com/demokratie-live/democracy-assets/blob/master/images/forfb2.png)
+![](https://github.com/demokratie-live/democracy-assets/blob/master/images/forfb2.png) 
 
 ### Präambel
 
