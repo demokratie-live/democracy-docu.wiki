@@ -25,6 +25,7 @@ b)
 * W. gibt seine PLZ ein (37077) – W. wird als Treffer in einer Auswahlliste "WK 53 Göttingen/Osterode" angezeigt
 * W. bestätigt durch Klick auf den Treffer die Eingabe – "53" hinterlegt sich im Item Wahlkreis (auf der Profilseite)
 
+
 * W. kann per Drop-Down das zeitliche Intervall wechseln
 * W. bekommt neben dem zeitlichen Intervall die Statistik (Anzahl Abstimmungen in %) für dieses angezeigt
 * W. bekommt unten die betreffenden Abstimmungen als History angehängt
