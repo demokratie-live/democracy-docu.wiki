@@ -4,7 +4,7 @@
 W. interessiert sich seit einiger Zeit für die DEMOCRACY App. 
 
 ### Nutzer
-W. ist 55, im Vorruhestand, Politik war bis dahin nicht sein Hauptbetätigungsfeld. W.'s Nachbar ist der Direktkandidat der WK53 – Thomas Oppermann. 
+W. ist 55, im Vorruhestand, Politik war bis dahin nicht sein Hauptbetätigungsfeld. W.'s Nachbar ist der Direktkandidat der WK53 – Thomas Oppermann. W. ist bereits verifiziert. 
 
 ### Ziel
 W. hat Thomas Oppermann bei der letzten Bundestagswahl gewählt und interessiert sich in Vorbereitung auf die anstehende Wahl dafür, ob er diese Entscheidung wiederholen kann. W. interessiert sich also dafür, wie stark seine Entscheidungen mit Thomas Oppermanns Stimmabgaben im Bundestag übereinstimmten. 
