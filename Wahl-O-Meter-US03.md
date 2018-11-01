@@ -25,12 +25,12 @@ b)
 * W. gibt seine PLZ ein (37077) – W. wird als Treffer in einer Auswahlliste "WK 53 Göttingen/Osterode" angezeigt
 * W. bestätigt durch Klick auf den Treffer die Eingabe – "53" hinterlegt sich im Item Wahlkreis (auf der Profilseite)
 
-* U. kann per Drop-Down das zeitliche Intervall wechseln
-* F. bekommt neben dem zeitlichen Intervall die Statistik (Anzahl Abstimmungen in %) für dieses angezeigt
-* F. bekommt unten die betreffenden Abstimmungen als History angehängt
+* W. kann per Drop-Down das zeitliche Intervall wechseln
+* W. bekommt neben dem zeitlichen Intervall die Statistik (Anzahl Abstimmungen in %) für dieses angezeigt
+* W. bekommt unten die betreffenden Abstimmungen als History angehängt
 
 ### Variation
-* U. kann per Filter-O-Meter verschiedene Sachgebiete an- und abwählen bzw. umgewichten
+* W. kann per Filter-O-Meter verschiedene Sachgebiete an- und abwählen bzw. umgewichten
 
 ### Offen
 Wie wird der Wahl-O-Meter im Abstimmungsbestätigungsscreen angezeigt?
