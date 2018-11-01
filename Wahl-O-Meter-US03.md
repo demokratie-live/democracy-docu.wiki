@@ -20,7 +20,9 @@ a)
 b)
 * W. hat seine PLZ noch nicht eingegeben
 * W. bekommt die Information angezeigt, dass diese 'Ansicht nur mit Einstellung des Wahlkreises verfügbar ist'
-(* W. folgt dem Link in sein Profil) -> hinterlegt alles ordnungsgemäß
+* W. klickt auf Wahlkreis einstellen - eine Suche öffnet sich
+* W. gibt seine PLZ ein (37077) – W. wird als Treffer in einer Auswahlliste "WK 53 Göttingen/Osterode" angezeigt
+* W. bestätigt durch Klick auf den Treffer die Eingabe – "53" hinterlegt sich im Item Wahlkreis (auf der Profilseite)
 * W. gelangt zurück zum Wahlkreis-Wahl-O-Meter und bekommt die Übereinstimmung mit seinen DK in % per Balkendiagramm unter dessen Bild angezeigt
 
 
