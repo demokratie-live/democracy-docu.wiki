@@ -21,3 +21,5 @@ F. hat an unterschiedlichen Abstimmungen immer wieder festgestellt, dass der Bun
 * F. kann per Filter-O-Meter verschiedene Sachgebiete an- und abwählen bzw. umgewichten
 
 ### Offen
+Wie wird der Wahl-O-Meter im Abstimmungsbestätigungsscreen angezeigt?
+Wo werden die Direktkandidatenabstimmungen geführt? -> Abgeordnetenprofil?
