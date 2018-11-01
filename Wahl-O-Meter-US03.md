@@ -19,7 +19,7 @@ a)
 
 b)
 * W. hat seine PLZ noch nicht eingegeben
-* W. bekommt die Information angezeigt, dass diese Ansicht nur 'mit Einstellung des Wahlkreises' verfügbar ist
+* W. bekommt die Information angezeigt, dass diese 'Ansicht nur mit Einstellung des Wahlkreises verfügbar ist'
 (* W. folgt dem Link in sein Profil)
 * W. klickt auf Wahlkreis eingeben - eine Suche öffnet sich
 * W. gibt seine PLZ ein (37077) – W. wird als Treffer in einer Auswahlliste "WK 53 Göttingen/Osterode" angezeigt
