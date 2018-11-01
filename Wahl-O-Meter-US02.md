@@ -14,8 +14,8 @@ U. hat an unterschiedlichen Abstimmungen immer wieder festgestellt, dass der Bun
 * U. sieht seine Übereinstimmung mit dem Bundestag [37%] (PieChart) und klickt im Segmented Control auf Fraktionen
 * U. bekommt die Übereinstimmung mit den verschiedenen Fraktionen per Balkendiagramm (absteigend sortiert) angezeigt
 * U. kann per Drop-Down das zeitliche Intervall wechseln
-* F. bekommt neben dem zeitlichen Intervall die Statistik (Anzahl Abstimmungen in %) für dieses angezeigt
-* F. bekommt unten die betreffenden Abstimmungen als History angehängt
+* U. bekommt neben dem zeitlichen Intervall die Statistik (Anzahl Abstimmungen in %) für dieses angezeigt
+* U. bekommt unten die betreffenden Abstimmungen als History angehängt
 
 ### Variation
 * U. kann per Filter-O-Meter verschiedene Sachgebiete an- und abwählen bzw. umgewichten
