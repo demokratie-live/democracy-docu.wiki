@@ -4,6 +4,8 @@
 
 Der gemeinnützige Verein [DEMOCRACY Deutschland e.V.](https://www.democracy-deutschland.de/#!start) treibt mit seiner gleichnamigen App DEMOCRACY die Entwicklung einer öffentlichen Beteiligungsinfrastruktur voran, die das Funktionieren einer lebendigen Demokratie begünstigen soll. Als Nutzer informiert Sie die App DEMOCRACY dafür über die aktuellen Bundestagsabstimmungen und ermöglicht Ihnen eine eigene direkte Abstimmung. Aus Sicht des DEMOCRACY Deutschland e.V. sind die dabei entstehenden Nutzerdaten keine handelbaren Wirtschaftsgüter, sondern im Sinne des Grundgesetzes zu schützen. Weiterhin sind wir der Überzeugung, dass die größtmögliche Vermeidung (Konzept der Datenvermeidung) und der Schutz Ihrer Daten (Konzept des Datenschutzes) langfristig wichtig für Ihre informationelle Selbstbestimmung sind. Die Aufrechterhaltung des Abstimmungs- bzw. Wahlgeheimnis ist insofern zentraler Bestandteil der DNA der DEMOCRACY App. 
 
+![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Satzung.png)
+
 Dieses Konzeptpapier erklärt Ihnen, welche Nutzerdaten („Profiling Daten“) die App DEMOCRACY über sie (nicht) sammelt und wie die Software das Wahlgeheimnis aufrechterhält.
 Das Wahlgeheimnis ist eine der zentralen [[Anforderungen an ein Wahlverfahren|Anforderungen-Wahlverfahren]].
 
