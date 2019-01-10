@@ -31,8 +31,6 @@ Wenn wir uns zurückerinnern, bedeutet Wahlgeheimnis, dass während und nach ein
 
 Wie also hält die Software DEMOCRACY nun Ihr Wahlgeheimnis aufrecht, wenn in der digitalen Welt doch alles eine Spur hinterlässt? 
 
-![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Waspassiertmit%20denDaten.png)
-
 Unser Konzept sieht vor, jede Ihrer Abstimmungsentscheidungen (Ja, Enthaltung, Nein) zu einem Papier von Ihren personenbezogenen Identifikationsdaten zu trennen. Um für die dazugehörigen technischen Begrifflichkeiten ein besseres Verständnis zu erlangen, werfen wir gemeinsam einen Blick auf die Software-Architektur des DEMOCRACY-Dienst.
 
 ![](https://github.com/demokratie-live/democracy-assets/blob/master/docu/api_structure.png)
