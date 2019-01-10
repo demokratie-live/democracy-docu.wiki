@@ -57,7 +57,7 @@ https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verifi
 
 ### 3.2 Dokumentation der Nutzeraktivitäten
 
-Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer konkreten Nutzeraktivitäten (z.B. Abstimmungsentscheidungen) von Ihren personenbezogenen Identifikationsdaten zu trennen, bedeutet das nicht anderes als eine "Profiling-Daten-Vermeidung”.
+Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer konkreten Nutzeraktivitäten (Upvote, Abstimmungsentscheidung) von Ihren personenbezogenen Identifikationsdaten zu trennen, bedeutet das nicht anderes als eine "Profiling-Daten-Vermeidung”.
 
 In der praktischen Umsetzung sieht dieses Konzept also eine Trennung zwischen Identität und Aktivität eines Nutzers vor. Wie genau kann man sich das vorstellen?
 
@@ -79,16 +79,20 @@ Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungs
  
 Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers und damit eine serverseitige Profileng-Daten-Vermeidung.
 
-Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, seinen Wahlkreis einstellt? Wird damit diese Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
+Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, seinen Wahlkreis einstellt? Wird damit diese strikte Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
 
 #### 3.2.3 Wahlkreis-Community-Ergebnisse
+Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein (vgl. [#626] (https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-Wahl-O-Meter ([#622](https://github.com/demokratie-live/democracy-client/issues/622)) möglich.
+
+Wie wirkt sich im vorgestellten Verfahren diese zusätzliche Identitätsinformation des Nutzers auf die Stimmanonymität aus? 
+
 
 
 
 
 ### 4. Kritische Würdigung
 
-Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in den oben beschriebenen Grenzfällen zur Deanonymisierung führt, nämlich...
+Der Vollständigkeit halber sei gesagt, dass das Verfahren in Grenzfällen zur Deanonymisierung führt, nämlich...
 - Die Anonymität der Stimme des Nutzers ist nur so sicher, wie das Handy, welches er benutzt
 - Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
 - Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
