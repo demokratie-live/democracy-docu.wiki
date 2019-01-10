@@ -45,6 +45,12 @@ Da uns von DEMOCRACY Deutschland e.V. keine Wählerkartei vorliegt, haben wir un
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Identification.png)
 
+Beim ersten erfolgreichen Start des DEMOCRACY Application Client legt der DEMOCRACY Application Server, basierend auf der verschlüsselten Handy-Identifikationsnummer (Geräte-ID) eine Nutzeridentität an. Diese wird in einem Token (JWT) verschlüsselt zurück an das Mobiltelefon gegeben und auf diesem hinterlegt.
+
+Danach kann jeder Nutzer im Application Client eine Anfrage auf Registrierung zum Abstimmen (Verifikation) stellen. Diese Registrierung erfordert die Angabe einer deutschen Handynummer. DEMOCRACY Deutschland e.V. übermittelt diese Handynummer zusammen mit einem generierten Verifikationsschlüssel daraufhin an den SMS-Service-Provider SMSFlatrate (smsflatrate.net, Kloppe Media, Ansbacher Str. 85, 91541 Rothenburg), der den Nutzer per SMS über seinen Verifikationsschlüssel unterrichtet. Die Handynummer und die Device ID werden verschlüsselt in einer Datenbank des Vereins abgelegt; eine weitere Verwendung der Handynummer und Device ID ist insofern ausgeschlossen.
+Nach Eingabe des per SMS erhaltenen Verfikationscodes erneuert sich das JWT-Token und der Nutzer gilt als verifiziert. 
+
+
 
 Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer Abstimmungsentscheidungen (im Application Client) von Ihren personenbezogenen Identifikationsdaten (im Application Server) zu trennen, sprechen wir technisch gesehen von einer sogenannten “serverseitigen Profiling-Daten-Vermeidung”. 
 
