@@ -55,28 +55,24 @@ Nach Eingabe des per SMS erhaltenen Verfikationscodes erneuert sich das JWT-Toke
 Wir haben das [Authentifizierungs- und Verifikationssverfahren](
 https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification) für sie an anderer Stelle ausführlich dokumentiert.
 
-Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer Abstimmungsentscheidungen (im Application Client) von Ihren personenbezogenen Identifikationsdaten (im Application Server) zu trennen, sprechen wir technisch gesehen von einer sogenannten “serverseitigen Profiling-Daten-Vermeidung”. 
+#### Dokumentation der Nutzeraktivitäten
 
-Praktisch bedeutet dies, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table (je nach Stimmverhalten) eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung). Das [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen. Aber der Reihe nach.
+Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer konkreten Nutzeraktivitäten (z.B. Abstimmungsentscheidungen) von Ihren personenbezogenen Identifikationsdaten zu trennen, bedeutet das nicht anderes als eine "Profiling-Daten-Vermeidung”.
 
-![](https://github.com/demokratie-live/democracy-assets/blob/master/docu/Abstimmung.png)
+In der praktischen Umsetzung sieht dieses Konzept also eine Trennung zwischen Identität und Aktivität eines Nutzers vor. Wie genau kann man sich das vorstellen?
 
 #### Abstimmen
 
-Das Abstimmen und akkumulieren der Stimme funktioniert im Detail also wie folgt:
+Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorgang (#P) zu der er abstimmen möchte und seine Stimme(Ja/Nein/**Enthaltung**) über eine SSL-verschlüsselte Verbindung an den Server.
 
+![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting.png)
 
-1. Der authentifizierte Nutzer sendet sein Authentifizierungstoken, den Vorgang zu der er abstimmen möchte und seine Stimme(Ja/Nein/Enthaltung) über eine SSL-verschlüsselte Verbindung an den Server.
-2. Der Server prüft, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat.
-    1. Hat der Nutzer noch nicht abgestimmt speichert der Server, dass der Nutzer abgestimmt hat
-    2. und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich(Ja/Nein/Enthaltung) um eine Stimme nach oben.
-    3. Danach prüft der Server, ob der Nutzer schon eine Aktivität auf dem Vorgang hatte.
-    4. Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang.
-3. Die neuen Werte des Vorgangs werden nun zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
-4. Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann.
+Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich(Ja/Nein/Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität auf dem Vorgang hatte.Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden nun zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
+Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann.
 
+![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
 
-![](https://github.com/demokratie-live/democracy-assets/blob/master/docu/vote.png)
+Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table (je nach Stimmverhalten) eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung). Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen. Aber der Reihe nach.
 
 #### Anmerkungen zu diesem Verfahren
 
@@ -86,34 +82,6 @@ Das Abstimmen und akkumulieren der Stimme funktioniert im Detail also wie folgt:
 - Der Server kennt die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen eingegangen.
 
 Wie bereits erwähnt, ermöglichen wir Ihnen im MVP die Option, auch quittungsfrei abzustimmen, d.h. nicht mal in Ihrem Application Client ihr Stimmverhalten zu speichern. Sie können damit Ihre Sicherheitseinstellung zukünftig selbst wählen. 
-
-#### Registieren
-
-Überdies sorgt der Server, wie oben bereits angerissen, natürlich auch dafür, Sie als Abstimmungsberechtigte/n zu identifizieren. Dies erfolgt gemäß nachstehendem Schaubild wie folgt: 
-
-![Client -> Server: Authentification](https://github.com/demokratie-live/democracy-assets/blob/master/docu/auth.png)
-
-1. Das Gerät registriert sich automatisch mittels des Hashes der Device-ID am Server.
-2. Der Server gibt dem Gerät ein Authentifizierungstoken zurück, welches allen folgenden Netzwerkverkehr absichert.
-3. Um abzustimmen wird im [[MVP|todo]] von dem Nutzer verlangt seine Telefonnummer zu registrieren.
-    1. Der Nutzer gibt seine Telefonnummer in der Client-Software an und sendet diese an den Server.
-    2. Der Server generiert eine Zufallszahl und sendet diese, zusammen mit der Telefonnummer an einen SMS-Verifikations-Service.
-    3. Dieser sendet der Telefonnummer eine SMS mit der Zufallszahl.
-    4. Der Nutzer tippt die Zufallszahl im Client ein und sendet diese, zusammen mit dem Hash seiner Gerätekennung, an den Server.
-    5. Der Server prüft die Gültigkeit der Zufallszahl und
-4. Der Server markiert das Gerät (Hash der Device-ID) als verifiziert.
-5. Das Clientgerät ist nun abstimmungsberechtigt.
-
-#### Login
-1. Das Gerät sendet den Hash seiner Device-ID an den Server.
-2. Der Server prüft, ob das Gerät verifiziert ist.
-3. Der Server sendet ein gültiges Authentifizierungstoken an den Client.
-
-#### Anmerkungen zu diesem Verfahren
-- Im Prototyp gibt es keine Verifikation der Identität des Gerätes/Nutzers
-- Der Hash der Device-ID dient als primärer Identifikator des Gerätes/Nutzers
-- Ab dem MVP dient die Telefonnummer der Verifikation der Identität des Gerätes/Nutzers
-- (nicht abgebildet) Es ist geplant die Länderkennung der Telefonnummer als zusätzliche Metadaten zu der Device-ID zu speichern, um die Stimmberechtigung auf Länder zu begrenzen (Abstimmen zu Vorgängen des Bundestags nur mit einer deutschen Handynummer (Vorwahl: +49))
 
 
 ### Zusammenfassung
