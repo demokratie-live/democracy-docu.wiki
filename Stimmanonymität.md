@@ -71,7 +71,7 @@ Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereit
 Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann. 
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
-Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen. Aber der Reihe nach.
+Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen.
 
 #### Anmerkungen zu diesem Verfahren
 
