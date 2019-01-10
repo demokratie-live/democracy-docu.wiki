@@ -75,26 +75,23 @@ Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-l
 
 #### Anmerkungen zu diesem Verfahren
 
-Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table (je nach Stimmverhalten) eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung).
+Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung).
  
 Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers.
 
-- Die Anonymität der Stimme des Nutzers ist allerdings nur so sicher, wie das Handy, welches er benutzt (sofern quittiert abgestimmt wird).
-- Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
-- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
-- Weiterhin kennt der Server die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen eingegangen.
+Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, seinen Wahlkreis einstellt? Wird damit diese Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
+
+### Wahlkreis-Community-Ergebnisse
 
 
-### Zusammenfassung
-
-Ihre Stimmnonymität stellen wir also sicher, indem
-- wir Ihre Stimme serverseitig nur akkumuliert (in der VotingTabelle) speichern 
-- wir keinen Servertraffic loggen 
-- und wir keine Zeitangaben zu Ihrer Stimmabgabe speichern
 
 
 ### Kritische Würdigung
 
-Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in den oben beschriebenen Grenzfällen zur Deanonymisierung führt.
+Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in den oben beschriebenen Grenzfällen zur Deanonymisierung führt, nämlich...
+- Die Anonymität der Stimme des Nutzers ist nur so sicher, wie das Handy, welches er benutzt
+- Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
+- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
+- Weiterhin kennt der Server die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen (min. 2 diverse Stimmen) eingegangen.
 
 Der Vollständigkeit halber sei überdies gesagt, dass dieses Verfahren für die Ergebnissicherheit, bzw. die (individuelle wie globale) Verifizierbarkeit des korrekten Auszählungsergebnis (eine weitere [[Anforderung an ein Wahlverfahren|Anforderungen-Wahlverfahren]]) noch keine adäquate Lösung bietet.
