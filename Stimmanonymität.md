@@ -29,7 +29,7 @@ Wenn wir uns zurückerinnern, bedeutet Wahlgeheimnis, _dass während und nach ei
 
 Wie also hält die Software DEMOCRACY nun Ihr Wahlgeheimnis aufrecht, wenn in der digitalen Welt doch alles eine Spur hinterlässt? 
 
-Unser Konzept sieht vor, jede Ihrer Abstimmungsentscheidungen (Ja, Enthaltung, Nein) zu einem Papier von Ihren personenbezogenen Identifikationsdaten zu trennen. Um für die dazugehörigen technischen Begrifflichkeiten ein besseres Verständnis zu erlangen, werfen wir gemeinsam einen Blick auf die Software-Architektur des DEMOCRACY-Dienst.
+Unser Konzept sieht vor, jede Ihrer Abstimmungsentscheidungen (Ja, Enthaltung, Nein) zu einem Papier von Ihren personenbezogenen Identifikationsdaten zu trennen. Um für die dazugehörigen technischen Begrifflichkeiten ein besseres Verständnis zu erlangen, werfen wir gemeinsam einen Blick auf die Software-Architektur des DEMOCRACY-Diensts.
 
 ![](https://github.com/demokratie-live/democracy-assets/blob/master/docu/api_structure.png)
 
@@ -39,7 +39,7 @@ Unser eigentliche Dienst, die DEMOCRACY App, splittet sich wiederum in 2 Teile, 
 
 ### 3.1 Identifikation
 
-Eine zentrale Anforderung an ein Wahlverfahren ist, neben der Aufrechterhaltung des Wahlgeheimnis, die sogenannte 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: 1. die eindeutige Identifikation der Wahlberechtigten und 2.) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In folgenden Abschnitt beschäftigen wir uns mit der (eindeutigen) Identifikation.
+Eine zentrale Anforderung an ein Wahlverfahren ist, neben der Aufrechterhaltung des Wahlgeheimnis, die sogenannte 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: 1. die eindeutige Identifikation der Wahlberechtigten und 2.) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In folgenden Abschnitt beschäftigen wir uns mit der (eindeutigen) Identifikation.
 
 Da uns von DEMOCRACY Deutschland e.V. keine Wählerkartei vorliegt, haben wir uns dafür entschieden, das sogenannte Urnenbuchproblem heuristisch zu lösen und eine deutsche Handynummer (in Kombination mit einer Geräte-ID) als Schlüsselidentifikator zu verwenden. 
 
@@ -67,7 +67,7 @@ Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorga
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting.png)
 
-Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich (hier Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität (Upvote) auf dem Vorgang hatte. Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
+Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für den entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich (hier Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität (Upvote) auf dem Vorgang hatte. Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
 Das Endgerät speichert die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann.
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
@@ -75,14 +75,14 @@ Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-l
 
 #### 3.2.2 Anmerkungen zu diesem Verfahren
 
-Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Votes-Table eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voters-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung).
+Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Votes-Table eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voters-Tabelle Ihre User-ID hinterlegt wird (vgl. Abbildung).
  
 Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers und damit eine serverseitige Profileng-Daten-Vermeidung.
 
 Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, zusätzlich seinen Wahlkreis hinterlegt? Wird damit diese strikte Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben, wenn ein Wahlkreis-Ergebnis angezeigt wird?
 
 #### 3.2.3 Wahlkreis-Community-Ergebnisse
-Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein, vgl. [#626](https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines geographischen Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-[Wahl-O-Meter](https://github.com/demokratie-live/democracy-docu/wiki/Wahl-⦻-Meter) [#622](https://github.com/demokratie-live/democracy-client/issues/622) möglich.
+Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein, vgl. [#626](https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines geografischen Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-[Wahl-O-Meter](https://github.com/demokratie-live/democracy-docu/wiki/Wahl-⦻-Meter) [#622](https://github.com/demokratie-live/democracy-client/issues/622) möglich.
 
 Wie wirkt sich diese zusätzliche 'Identitätsinformation des Nutzers' im vorgestellten Verfahren auf die Stimmanonymität aus? 
 
@@ -90,7 +90,7 @@ Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorga
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting_WK.png)
 
-Analog zum oben beschriebenen Verfahren, werden die übermittelten Informationen vom Server in die Votes- und die die Voters-Tabelle aufgesplittet. Während in der Voters-Tabelle durch das Eintragen der ID – ohne Veränderung zum oben vorgestellten Vefahren – erfasst wird, dass der Nutzer abgestimmt hat, hat sich die Votes-Tabelle dahingehend geändert, dass die Stimmen in sogenannten 'Buckets' abgelegt werden. Die 'Buckets' stellen Untertabellen dar, in denen die kumulierten Ergebnisse der einzelnen Wahlkreise geführt werden. In Summe sind 300 Buckets möglich: 299 Wahlkreise und 'keine Wahlkreisangabe'. Das gesamtdeutsche Communityergebnis ergibt sich demnach durch die Addition aller Unterergebnisse.
+Analog zum oben beschriebenen Verfahren, werden die übermittelten Informationen vom Server in die Votes- und die Voters-Tabelle aufgesplittet. Während in der Voters-Tabelle durch das Eintragen der ID – ohne Veränderung zum oben vorgestellten Vefahren – erfasst wird, dass der Nutzer abgestimmt hat, hat sich die Votes-Tabelle dahingehend geändert, dass die Stimmen in sogenannten 'Buckets' abgelegt werden. Die 'Buckets' stellen Untertabellen dar, in denen die kumulierten Ergebnisse der einzelnen Wahlkreise geführt werden. In Summe sind 300 Buckets möglich: 299 Wahlkreise und 'keine Wahlkreisangabe'. Das gesamtdeutsche Communityergebnis ergibt sich demnach durch die Addition aller Unterergebnisse.
 
 #### 3.2.4 Anmerkungen zu diesem Verfahren
 
