@@ -52,8 +52,8 @@ Nach Eingabe des per SMS erhaltenen Verfikationscodes erneuert sich das JWT-Toke
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/IdentProcess.png)
 
-Wir haben das ([Authentifizierungs- und Verifikationssverfahren](
-https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification)) für sie an anderer Stelle ausführlich dokumentiert.
+Wir haben das [Authentifizierungs- und Verifikationssverfahren](
+https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification) für sie an anderer Stelle ausführlich dokumentiert.
 
 Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer Abstimmungsentscheidungen (im Application Client) von Ihren personenbezogenen Identifikationsdaten (im Application Server) zu trennen, sprechen wir technisch gesehen von einer sogenannten “serverseitigen Profiling-Daten-Vermeidung”. 
 
