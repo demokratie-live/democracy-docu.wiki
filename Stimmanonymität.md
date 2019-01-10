@@ -39,7 +39,7 @@ Unser eigentliche Dienst, die DEMOCRACY App, splittet sich wiederum in 2 Teile, 
 
 ### 3.1 Identifikation
 
-Eine zentrale Anforderung an ein Wahlverfahren ist, neben der Aufrechterhaltung des Wahlgeheimnis, die sogennante 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: 1. die eindeutige Identifikation der Wahlberechtigten und 2.) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In folgenden Abschnitt beschäftigen wir uns mit der (eindeutigen) Identifikation.
+Eine zentrale Anforderung an ein Wahlverfahren ist, neben der Aufrechterhaltung des Wahlgeheimnis, die sogenannte 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: 1. die eindeutige Identifikation der Wahlberechtigten und 2.) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In folgenden Abschnitt beschäftigen wir uns mit der (eindeutigen) Identifikation.
 
 Da uns von DEMOCRACY Deutschland e.V. keine Wählerkartei vorliegt, haben wir uns dafür entschieden, das sogenannte Urnenbuchproblem heuristisch zu lösen und eine deutsche Handynummer (in Kombination mit einer Geräte-ID) als Schlüsselidentifikator zu verwenden. 
 
