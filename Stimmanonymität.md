@@ -82,7 +82,7 @@ Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktiv
 Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, zusätzlich seinen Wahlkreis hinterlegt? Wird damit diese strikte Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben, wenn ein Wahlkreis-Ergebnis angezeigt wird?
 
 #### 3.2.3 Wahlkreis-Community-Ergebnisse
-Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein, vgl. [#626](https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines geographischen Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-Wahl-O-Meter [#622](https://github.com/demokratie-live/democracy-client/issues/622) möglich.
+Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein, vgl. [#626](https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines geographischen Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-[Wahl-O-Meter](https://github.com/demokratie-live/democracy-docu/wiki/Wahl-⦻-Meter) [#622](https://github.com/demokratie-live/democracy-client/issues/622) möglich.
 
 Wie wirkt sich diese zusätzliche 'Identitätsinformation des Nutzers' im vorgestellten Verfahren auf die Stimmanonymität aus? 
 
