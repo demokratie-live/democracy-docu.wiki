@@ -23,7 +23,7 @@ Wird nun diese Art der Stimmabgabe durch einen Wahlcomputer ersetzt oder verläu
 
 Zum einen ist diese oben beschriebene Nachvollziehbarkeit durch Wahlbeobachtung so nicht mehr gegeben, was bedeutet, dass neue Maßnahmen zum Erhalt der verifizierbaren Korrektheit der Wahl herangezogen werden müssen; zum anderen verschärft sich dabei das vom klassischen Papierwahlsystem durch (Medien-)Bruch gelöste Problem der Interdependenz des Urnenbuch- mit dem Auszählungsproblem.
 
-Wenn wir uns zurückerinnern, bedeutet Wahlgeheimnis, dass während und nach einer Wahl keine Information bekannt werden darf, die darauf schließen lässt, was ein Wähler gewählt hat. Im Konkreten geht es dabei also genau um die Trennung von Person und Stimme in Urnenbuch und Auszählung. Erfolgt eine Stimmabgabe nun digital, ist diese Trennung konzeptuell nicht mehr sauber, denn ggfs. könnte Ihre Stimmabgabe per digitaler Spur zu Ihnen zurückverfolgt werden.
+Wenn wir uns zurückerinnern, bedeutet Wahlgeheimnis, _dass während und nach einer Wahl keine Information bekannt werden darf, die darauf schließen lässt, was ein Wähler gewählt hat_. Im Konkreten geht es dabei also genau um die Trennung von Person und Stimme in Urnenbuch und Auszählung. Erfolgt eine Stimmabgabe nun digital, ist diese Trennung konzeptuell nicht mehr sauber, denn ggfs. könnte Ihre Stimmabgabe per digitaler Spur zu Ihnen zurückverfolgt werden.
 
 ### Wie wird die Stimmanonymität gewährleistet?
 
@@ -39,7 +39,7 @@ Unser eigentliche Dienst, die DEMOCRACY App, splittet sich wiederum in 2 Teile, 
 
 #### Identifikation
 
-Eine zentrale Anforderung an ein Wahlverfahren ist neben der Aufrechterhaltung des Wahlgeheimnis die sogennante 'Integrität'. Integrität bedeutet, dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden. Daraus ergeben sich 2 Notwendigkeiten: a) die eindeutige Identifikation der Wahlberechtigten und b) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In diesem Abschnitt beschäftigen wir uns mit ersterer: der (eindeutigen) Identifikation.
+Eine zentrale Anforderung an ein Wahlverfahren ist neben der Aufrechterhaltung des Wahlgeheimnis die sogennante 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: a) die eindeutige Identifikation der Wahlberechtigten und b) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In diesem Abschnitt beschäftigen wir uns mit ersterer: der (eindeutigen) Identifikation.
 
 Da uns von DEMOCRACY Deutschland e.V. keine Wählerkartei vorliegt, haben wir uns dafür entschieden, das sogenannte Urnenbuchproblem heuristisch zu lösen und eine deutsche Handynummer (in Kombination mit einer Device ID) als Schlüsselidentifikator zu verwenden. 
 
