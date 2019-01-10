@@ -1,6 +1,6 @@
 ![](https://github.com/demokratie-live/democracy-assets/blob/master/images/forfb2.png) 
 
-## Präambel
+## 1. Präambel
 
 Der gemeinnützige Verein [DEMOCRACY Deutschland e.V.](https://www.democracy-deutschland.de/#!start) treibt mit seiner gleichnamigen App DEMOCRACY die Entwicklung einer öffentlichen Beteiligungsinfrastruktur voran, die das Funktionieren einer lebendigen Demokratie begünstigen soll. Als Nutzer informiert Sie die App DEMOCRACY dafür über die aktuellen Bundestagsabstimmungen und ermöglicht Ihnen eine eigene direkte Abstimmung. Aus Sicht des DEMOCRACY Deutschland e.V. sind die dabei entstehenden Nutzerdaten keine handelbaren Wirtschaftsgüter, sondern im Sinne des Grundgesetzes zu schützen. Weiterhin sind wir der Überzeugung, dass die größtmögliche Vermeidung (Konzept der Datenvermeidung) und der Schutz Ihrer Daten (Konzept des Datenschutzes) langfristig wichtig für Ihre informationelle Selbstbestimmung sind. Die Aufrechterhaltung des Abstimmungs- bzw. Wahlgeheimnis ist insofern zentraler Bestandteil der DNA der DEMOCRACY App.
 
@@ -9,7 +9,7 @@ Das Wahlgeheimnis ist eine der zentralen [[Anforderungen an ein Wahlverfahren|An
  
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/ZentraleAnforderungenanWF.png)
 
-## Ein kurzer, aber notwendiger Exkurs
+## 2. Ein kurzer, aber notwendiger Exkurs
 
 Bei der klassischen Papierwahl, wie sie in Deutschland für politische Wahlen verwendet wird, wird dem Wähler die Möglichkeit gegeben, durch ein Kreuz auf einem Stimmzettel, den er anschließend in eine Urne wirft, seine Stimme abzugeben. 
 
@@ -25,7 +25,7 @@ Zum einen ist diese oben beschriebene Nachvollziehbarkeit durch Wahlbeobachtung 
 
 Wenn wir uns zurückerinnern, bedeutet Wahlgeheimnis, _dass während und nach einer Wahl keine Information bekannt werden darf, die darauf schließen lässt, was ein Wähler gewählt hat_. Im Konkreten geht es dabei also genau um die Trennung von Person und Stimme in Urnenbuch und Auszählung. Erfolgt eine Stimmabgabe nun digital, ist diese Trennung konzeptuell nicht mehr sauber, denn ggfs. könnte Ihre Stimmabgabe per digitaler Spur zu Ihnen zurückverfolgt werden.
 
-## Wie wird die Stimmanonymität gewährleistet?
+## 3. Wie wird die Stimmanonymität gewährleistet?
 
 Wie also hält die Software DEMOCRACY nun Ihr Wahlgeheimnis aufrecht, wenn in der digitalen Welt doch alles eine Spur hinterlässt? 
 
@@ -37,7 +37,7 @@ Weil [bundestag.de (1)](http://dipbt.bundestag.de/dip21.web/bt) keine maschinenl
 
 Unser eigentliche Dienst, die DEMOCRACY App, splittet sich wiederum in 2 Teile, den [DEMOCRACY Application Server (3)](https://github.com/demokratie-live/democracy-server) und die eigentliche Applikation auf dem Handy, den [DEMOCRACY Application Client (4)](https://github.com/demokratie-live/democracy-client). Während der Application Server auf der einen Seite als Mittler für die Parlamentsdaten zwischen bundestag.io (Datenquelle) und dem Application Client (Datenanzeiger) dient ([Bundestag.io ⇆ Application-Server](https://github.com/demokratie-live/democracy-assets/blob/master/docu/Communication_bundestagio_democracyserver.png)), ist dieser auf der anderen Seite auch für die Dokumentierung der [Nutzeraktivitäten](https://github.com/demokratie-live/democracy-assets/blob/master/docu/vote.png) (Abstimmungsentscheidungen,...) sowie deren [Identifikation](https://github.com/demokratie-live/democracy-assets/blob/master/docu/auth.png) als Abstimmungsberechtigte zuständig. 
 
-### Identifikation
+### 3.1 Identifikation
 
 Eine zentrale Anforderung an ein Wahlverfahren ist neben der Aufrechterhaltung des Wahlgeheimnis die sogennante 'Integrität'. Integrität bedeutet, _dass bei einer Wahl/Abstimmung nur diejenigen Stimmen gezählt werden dürfen, die von Wahlberechtigten Wählern abgegeben wurden. Es dürfen keine Stimmen hinzugefügt, gelöscht oder verändert werden_. Daraus ergeben sich 2 Notwendigkeiten: a) die eindeutige Identifikation der Wahlberechtigten und b) die überprüfbare, unter Aufsicht mehrerer Parteien durchgeführte Auszählung der abgegebenen Stimmen. In diesem Abschnitt beschäftigen wir uns mit ersterer: der (eindeutigen) Identifikation.
 
@@ -55,13 +55,13 @@ Nach Eingabe des per SMS erhaltenen Verfikationscodes erneuert sich das JWT-Toke
 Wir haben das [Authentifizierungs- und Verifikationssverfahren](
 https://github.com/demokratie-live/democracy-docu/wiki/Authentication-and-Verification) für sie an anderer Stelle ausführlich dokumentiert.
 
-### Dokumentation der Nutzeraktivitäten
+### 3.2 Dokumentation der Nutzeraktivitäten
 
 Wenn wir nun davon sprechen, dass unser Konzept vorsieht, jede Ihrer konkreten Nutzeraktivitäten (z.B. Abstimmungsentscheidungen) von Ihren personenbezogenen Identifikationsdaten zu trennen, bedeutet das nicht anderes als eine "Profiling-Daten-Vermeidung”.
 
 In der praktischen Umsetzung sieht dieses Konzept also eine Trennung zwischen Identität und Aktivität eines Nutzers vor. Wie genau kann man sich das vorstellen?
 
-#### Abstimmen
+#### 3.2.1 Abstimmen
 
 Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorgang (#P) zu der er abstimmen möchte und seine Stimme(Ja/Nein/**Enthaltung**) über eine SSL-verschlüsselte Verbindung an den Server.
 
@@ -73,20 +73,20 @@ Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
 Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen.
 
-#### Anmerkungen zu diesem Verfahren
+#### 3.2.2 Anmerkungen zu diesem Verfahren
 
 Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung).
  
-Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers.
+Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers und damit eine serverseitige Profileng-Daten-Vermeidung.
 
 Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, seinen Wahlkreis einstellt? Wird damit diese Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
 
-### Wahlkreis-Community-Ergebnisse
+#### 3.2.3 Wahlkreis-Community-Ergebnisse
 
 
 
 
-### Kritische Würdigung
+### 4. Kritische Würdigung
 
 Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in den oben beschriebenen Grenzfällen zur Deanonymisierung führt, nämlich...
 - Die Anonymität der Stimme des Nutzers ist nur so sicher, wie das Handy, welches er benutzt
