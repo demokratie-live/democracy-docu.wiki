@@ -63,12 +63,12 @@ In der praktischen Umsetzung sieht dieses Konzept also eine Trennung zwischen Id
 
 #### 3.2.1 Abstimmen
 
-Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorgang (#P) zu der er abstimmen möchte und seine Stimme(Ja/Nein/**Enthaltung**) über eine SSL-verschlüsselte Verbindung an den Server.
+Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorgang (#P), zu dem er abstimmen möchte und seine Stimme(Ja/Nein/**Enthaltung**) über eine SSL-verschlüsselte Verbindung an den Server.
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting.png)
 
 Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich(Ja/Nein/Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität auf dem Vorgang hatte. Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden nun zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
-Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann. 
+Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann.
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
 Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen.
@@ -79,24 +79,27 @@ Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungs
  
 Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers und damit eine serverseitige Profileng-Daten-Vermeidung.
 
-Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, seinen Wahlkreis einstellt? Wird damit diese strikte Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
+Aber wie sieht das Ganze eigentlich aus, wenn der Nutzer, wie ab dem 02/2019 möglich, zusätzlich seinen Wahlkreis hinterlegt? Wird damit diese strikte Trennung zwischen Identität und Stimme nicht (zumindest teilweise) aufgehoben?
 
 #### 3.2.3 Wahlkreis-Community-Ergebnisse
 Ein neues Feature von DEMOCRACY+ (02/2019) soll das sogenannte Wahlkreis-Community-Ergebnis sein (vgl. [#626](https://github.com/demokratie-live/democracy-client/issues/626). Die Idee: Der Nutzer hinterlegt seinen Wahlkreis in seinem Profil und bekommt neben dem gesamtdeutschen Community-Ergebnis auch das Abstimmungsverhalten seines Wahlkreises angezeigt. Weiterhin wird über diese Wahlkreiseingabe auch der Direktkandidaten-Wahl-O-Meter ([#622](https://github.com/demokratie-live/democracy-client/issues/622)) möglich.
 
-Wie wirkt sich im vorgestellten Verfahren diese zusätzliche Identitätsinformation des Nutzers auf die Stimmanonymität aus? 
+Wie wirkt sich diese zusätzliche 'Identitätsinformation des Nutzers' im vorgestellten Verfahren auf die Stimmanonymität aus? 
 
+Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorgang (#P), zu dem er abstimmen möchte, seine Stimme(Ja/Nein/**Enthaltung**) _und seinen Wahlkreis_ (hier WK 22) über eine SSL-verschlüsselte Verbindung an den Server. Seinen Wahlkreis kennt sein Application Client durch die Eingabe seiner PLZ. Dem Application Server ist diese Information a priori nicht bekannt; sie wird nicht im 3.1 beschriebenen Identitätsprofil hinterlegt. 
 
+![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting_WK.png)
 
+Analog zum oben beschriebenen Verfahren, werden die übermittelten Informationen vom Server in die Votes- und die die Voters-Tabelle aufgesplittet. Während in der Voters-Tabelle durch das Eintragen der ID – ohne Veränderung zum oben vorgestellten Vefahren – erfasst wird, dass der Nutzer abgestimmt hat, hat sich die Votes-Tabelle dahingehend geändert, dass die Stimmen in sogenannten 'Buckets' abgelegt werden. Die 'Buckets' stellen Untertabellen dar, in denen die kumulierten Ergebnisse der einzelnen Wahlkreise geführt werden. In Summe sind 300 Buckets möglich: 299 Wahlkreise und 'keine Wahlkreisangabe'. Das gesamtdeutsche Communityergebnis ergibt sich demnach durch die Addition aller Unterergebnisse.
 
-
+Der Application Server kennt demnach alle kumulierten Bucket-Ergebnisse nach Mehrheitsverhältnissen (Votes-Tabelle) sowie die Liste aller Abstimmenden (Voters-Tabelle). Er weiß, insofern auch, wie viele, aus welchem Wahlkreis, für diese Prozedur abgestimmt haben. Die Zuordnung, _wie_ ein einzelner Nutzer abgestimmt hat, ist für ihn (wie bei 3.2.1) allerdings nicht möglich. 
 
 ### 4. Kritische Würdigung
 
-Der Vollständigkeit halber sei gesagt, dass das Verfahren in Grenzfällen zur Deanonymisierung führt, nämlich...
+Der Vollständigkeit halber sei gesagt, dass die vorgestellten Verfahren in Grenzfällen zur Deanonymisierung führen, nämlich...
 - Die Anonymität der Stimme des Nutzers ist nur so sicher, wie das Handy, welches er benutzt
-- Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
-- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
+- Notwendige Anonymitätsbedingunung für das Verfahren ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich
+- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln, verliert die Stimme ihre Anonymität.
 - Weiterhin kennt der Server die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen (min. 2 diverse Stimmen) eingegangen.
 
 Der Vollständigkeit halber sei überdies gesagt, dass dieses Verfahren für die Ergebnissicherheit, bzw. die (individuelle wie globale) Verifizierbarkeit des korrekten Auszählungsergebnis (eine weitere [[Anforderung an ein Wahlverfahren|Anforderungen-Wahlverfahren]]) noch keine adäquate Lösung bietet.
