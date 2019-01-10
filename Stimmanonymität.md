@@ -67,36 +67,34 @@ Der authentifizierte Nutzer sendet sein Authentifizierungstoken (JWT), den Vorga
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/Voting.png)
 
-Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich(Ja/Nein/Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität auf dem Vorgang hatte.Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden nun zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
-Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann.
+Der Server prüft daraufhin, ob der Nutzer, dessen Token er erhalten hat, bereits für die entsprechenden Vorgang abgestimmt hat. Hat der Nutzer noch nicht abgestimmt, speichert der Server, dass der Nutzer nun abgestimmt hat und zählt das akkumulierte Ergebnis des Vorgangs im entsprechenden Bereich(Ja/Nein/Enthaltung) um eine Stimme nach oben. Danach prüft der Server, ob der Nutzer schon eine Aktivität auf dem Vorgang hatte. Hatte der Nutzer noch nicht mit dem Vorgang interagiert, speichert der Server eine Aktivität für den Nutzer zu dem Vorgang. Die neuen Werte des Vorgangs werden nun zurück an das Endgerät des Nutzers gegeben und die Darstellung aktualisiert.
+Das Endgerät speichert (sofern nicht quittungsfrei abgestimmt wurde) die Stimme des Nutzers, so dass die konkrete Stimme dem Nutzer auf seinem Gerät angezeigt werden kann. 
 
 ![](https://github.com/demokratie-live/democracy-docu/blob/master/stimmanonymitaet/VotingProcess.png)
-
-Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table (je nach Stimmverhalten) eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung). Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen. Aber der Reihe nach.
+Das dazugehörige [schematische Datenbankmodell](https://github.com/demokratie-live/democracy-assets/blob/master/docu/ServerDatabase.png) können Sie sich im Detail hier ansehen. Aber der Reihe nach.
 
 #### Anmerkungen zu diesem Verfahren
 
-- Die Anonymität der Stimme des Nutzers ist nur so sicher, wie das Handy, welches er benutzt (sofern quittiert abgestimmt wird).
-- Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
-- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
-- Der Server kennt die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen eingegangen.
+Entscheidend bei diesem Verfahren ist also, dass eine Quittung ihrer Abstimmungsentscheidung lediglich lokal auf Ihrem Handy (im Application Client) verbleibt, während Ihre Stimme serverseitig nur akkumuliert gespeichert wird, indem in der procedurespezifischen Voting-Table (je nach Stimmverhalten) eine Stimme (in der Ja-Nein- bzw. Enthaltungsspalte) auf das vorherige Ergebnis addiert und in der procedurespezifischen Voted-Tabelle ihre User-ID hinterlegt wird (vgl. Abbildung).
+ 
+Diese Umsetzung realisiert die Trennung zwischen Identität und Inhalt der Aktivität eines Nutzers.
 
-Wie bereits erwähnt, ermöglichen wir Ihnen im MVP die Option, auch quittungsfrei abzustimmen, d.h. nicht mal in Ihrem Application Client ihr Stimmverhalten zu speichern. Sie können damit Ihre Sicherheitseinstellung zukünftig selbst wählen. 
+- Die Anonymität der Stimme des Nutzers ist allerdings nur so sicher, wie das Handy, welches er benutzt (sofern quittiert abgestimmt wird).
+- Notwendige Anonymitätsbedingunung für diese Vorgehensweise ist natürlich, dass der Zeitpunkt einer Stimmabgabe serverseitig nicht erfasst wird (kein Server-Traffic-Logging, keine DB-Time-Stamps), denn ansosten wäre eine Rückverfolgbarkeit über die Zeit prinzipiell möglich.
+- Die konkrete Stimme wird (verschlüsselt) über das Netzwerk übertragen wird. Kann eine dritte Person den Netzwerkverkehr belauschen und entschlüsseln verliert die Stimme ihre Anonymität.
+- Weiterhin kennt der Server die Stimme des Nutzers für die Zeit des oben beschriebenen Prozesses. Danach ist die Stimme anonym, vorausgesetzt es sind genügend diverse Stimmen eingegangen.
 
 
 ### Zusammenfassung
 
 Ihre Stimmnonymität stellen wir also sicher, indem
-- wir Ihre Stimme serverseitig nur akkumuliert speichern (für Sie besteht wie erwähnt die Möglichkeit, eine Quittung über Ihre Stimme auf Ihrem Handy unakkumuliert zu speichern)
+- wir Ihre Stimme serverseitig nur akkumuliert (in der VotingTabelle) speichern 
 - wir keinen Servertraffic loggen 
-- und wir kein Datum (Time-Stamps in der Datenbank) zu Ihrer Stimmabgabe speichern (notwendige Bedingung für diese Anonymisierungsstrategie). 
+- und wir keine Zeitangaben zu Ihrer Stimmabgabe speichern
 
 
 ### Kritische Würdigung
 
-Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in Grenzfällen zur Deanonymisierung führt, nämlich wenn
-- nur Sie abgestimmt haben
-- wenige Nutzer inklusive Ihnen abgestimmt haben und die Stimme der anderen bekannt ist, so dass Ihre Stimme ermittelt werden kann
-- Der Netzwerkverkehr überwacht wird und das SSL Zertifikat gebrochen wird.
+Der Vollständigkeit halber sei gesagt, dass dieses Verfahren in den oben beschriebenen Grenzfällen zur Deanonymisierung führt.
 
 Der Vollständigkeit halber sei überdies gesagt, dass dieses Verfahren für die Ergebnissicherheit, bzw. die (individuelle wie globale) Verifizierbarkeit des korrekten Auszählungsergebnis (eine weitere [[Anforderung an ein Wahlverfahren|Anforderungen-Wahlverfahren]]) noch keine adäquate Lösung bietet.
